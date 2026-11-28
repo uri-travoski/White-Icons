@@ -25,7 +25,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 object AppUpdater {
     private const val RELEASES_API =
-        "https://api.github.com/repos/uri-travoski/White-icons-changer-android/releases/latest"
+        "https://api.github.com/repos/uri-travoski/White-Icons/releases/latest"
     const val ACTION_INSTALL_STATUS = "app.whicons.changer.ACTION_INSTALL_STATUS"
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -146,7 +146,7 @@ object AppUpdater {
     private fun promptInstallPermission(activity: Activity) {
         AlertDialog.Builder(activity, android.R.style.Theme_Material_Dialog_Alert)
             .setTitle("Allow App Installs")
-            .setMessage("Enable \"Install unknown apps\" for Whicons Changer, then tap Update again.")
+            .setMessage("Enable \"Install unknown apps\" for White Icons, then tap Update again.")
             .setNegativeButton("Cancel", null)
             .setPositiveButton("Open Settings") { _, _ ->
                 val i = Intent(
@@ -179,7 +179,7 @@ object AppUpdater {
 
         val cancelled = AtomicBoolean(false)
         val dialog = AlertDialog.Builder(activity, android.R.style.Theme_Material_Dialog_Alert)
-            .setTitle("Updating Whicons Changer")
+            .setTitle("Updating White Icons")
             .setView(container)
             .setCancelable(false)
             .setNegativeButton("Cancel") { _, _ -> cancelled.set(true) }
@@ -280,7 +280,7 @@ object AppUpdater {
         val conn = openFollowingRedirects(
             RELEASES_API,
             accept = "application/vnd.github+json",
-            userAgent = "WhiconsChanger/$currentVer"
+            userAgent = "WhiteIcons/$currentVer"
         )
         return try {
             val code = conn.responseCode

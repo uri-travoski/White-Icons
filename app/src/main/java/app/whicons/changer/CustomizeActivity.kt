@@ -237,8 +237,7 @@ class CustomizeActivity : Activity() {
                 iconName = iconName,
                 bgStyle = bgStyle,
                 iconSize = iconSize,
-                outputPx = 192,
-                forceDarkPlateForAdaptive = false
+                outputPx = 192
             )
             previewBitmap?.recycle()
             previewBitmap = bmp
@@ -323,7 +322,9 @@ class CustomizeActivity : Activity() {
             bgStyle = bgStyle,
             iconSize = iconSize
         )
-        if (!ok) {
+        if (ok) {
+            Toast.makeText(this, "Shortcut requested — check your home screen", Toast.LENGTH_SHORT).show()
+        } else {
             Toast.makeText(
                 this,
                 "Launcher doesn't support shortcut pinning. Use the 1×1 Widget button instead.",
@@ -338,10 +339,9 @@ class CustomizeActivity : Activity() {
         val bmp = IconPackStore.renderCompositeIcon(
             context = this,
             iconName = icon,
-            bgStyle = if (bgStyle == BgStyle.NONE) BgStyle.SQUIRCLE else bgStyle,
+            bgStyle = bgStyle,
             iconSize = iconSize,
-            outputPx = 192,
-            forceDarkPlateForAdaptive = false
+            outputPx = 192
         ) ?: return
         PrefsStore.saveAppIconOverride(this, pkg, cls, icon)
         val launchIntent = LauncherActions.buildLaunchIntent(this, pkg, cls)

@@ -215,66 +215,47 @@ object IconPackStore {
         iconName: String,
         bgStyle: BgStyle,
         iconSize: IconSize,
-        outputPx: Int = 192,
-        forceDarkPlateForAdaptive: Boolean = false
+        outputPx: Int = 192
     ): Bitmap? {
         val raw = decodeFullIcon(context.assets, iconName) ?: return null
         val out = Bitmap.createBitmap(outputPx, outputPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
 
-        val effectiveBg = if (forceDarkPlateForAdaptive && bgStyle == BgStyle.NONE) {
-            BgStyle.SQUIRCLE
-        } else {
-            bgStyle
-        }
-
-        if (forceDarkPlateForAdaptive) {
-            // Adaptive icon canvas: fill 100% with dark plate; launcher crops safe zone.
-            paint.color = when (effectiveBg) {
-                BgStyle.FROSTED -> 0xFF1F2430.toInt()
-                else -> 0xFF13151C.toInt()
+        when (bgStyle) {
+            BgStyle.NONE -> Unit
+            BgStyle.CIRCLE -> {
+                paint.color = 0xEB12141C.toInt()
+                val r = outputPx * 0.46f
+                canvas.drawCircle(outputPx / 2f, outputPx / 2f, r, paint)
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = outputPx * 0.015f
+                paint.color = 0x66FFFFFF
+                canvas.drawCircle(outputPx / 2f, outputPx / 2f, r - paint.strokeWidth / 2f, paint)
+                paint.style = Paint.Style.FILL
             }
-            canvas.drawRect(0f, 0f, outputPx.toFloat(), outputPx.toFloat(), paint)
-        } else {
-            when (effectiveBg) {
-                BgStyle.NONE -> Unit
-                BgStyle.CIRCLE -> {
-                    paint.color = 0xEB12141C.toInt()
-                    val r = outputPx * 0.46f
-                    canvas.drawCircle(outputPx / 2f, outputPx / 2f, r, paint)
-                    paint.style = Paint.Style.STROKE
-                    paint.strokeWidth = outputPx * 0.015f
-                    paint.color = 0x66FFFFFF
-                    canvas.drawCircle(outputPx / 2f, outputPx / 2f, r - paint.strokeWidth / 2f, paint)
-                    paint.style = Paint.Style.FILL
-                }
-                BgStyle.SQUIRCLE -> {
-                    paint.color = 0xEB12141C.toInt()
-                    val pad = outputPx * 0.05f
-                    val rect = RectF(pad, pad, outputPx - pad, outputPx - pad)
-                    val radius = outputPx * 0.24f
-                    canvas.drawRoundRect(rect, radius, radius, paint)
-                    paint.style = Paint.Style.STROKE
-                    paint.strokeWidth = outputPx * 0.015f
-                    paint.color = 0x55FFFFFF
-                    canvas.drawRoundRect(rect, radius, radius, paint)
-                    paint.style = Paint.Style.FILL
-                }
-                BgStyle.FROSTED -> {
-                    paint.color = 0xA612141C.toInt()
-                    val pad = outputPx * 0.05f
-                    val rect = RectF(pad, pad, outputPx - pad, outputPx - pad)
-                    val radius = outputPx * 0.24f
-                    canvas.drawRoundRect(rect, radius, radius, paint)
-                }
+            BgStyle.SQUIRCLE -> {
+                paint.color = 0xEB12141C.toInt()
+                val pad = outputPx * 0.05f
+                val rect = RectF(pad, pad, outputPx - pad, outputPx - pad)
+                val radius = outputPx * 0.24f
+                canvas.drawRoundRect(rect, radius, radius, paint)
+                paint.style = Paint.Style.STROKE
+                paint.strokeWidth = outputPx * 0.015f
+                paint.color = 0x55FFFFFF
+                canvas.drawRoundRect(rect, radius, radius, paint)
+                paint.style = Paint.Style.FILL
+            }
+            BgStyle.FROSTED -> {
+                paint.color = 0xA612141C.toInt()
+                val pad = outputPx * 0.05f
+                val rect = RectF(pad, pad, outputPx - pad, outputPx - pad)
+                val radius = outputPx * 0.24f
+                canvas.drawRoundRect(rect, radius, radius, paint)
             }
         }
 
-        // For adaptive bitmaps, Android recommends icon content stay within ~62% center safe zone.
-        val scale = if (forceDarkPlateForAdaptive) {
-            iconSize.scale * 0.68f
-        } else if (effectiveBg != BgStyle.NONE) {
+        val scale = if (bgStyle != BgStyle.NONE) {
             iconSize.scale * 0.78f
         } else {
             iconSize.scale

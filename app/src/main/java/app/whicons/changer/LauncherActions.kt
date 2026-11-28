@@ -79,16 +79,15 @@ object LauncherActions {
         PrefsStore.saveStyleDefaults(context, bgStyle, iconSize, true)
         PrefsStore.saveAppIconOverride(context, packageName, className, iconName)
 
-        val adaptiveBmp = IconPackStore.renderCompositeIcon(
+        val bmp = IconPackStore.renderCompositeIcon(
             context = context,
             iconName = iconName,
             bgStyle = bgStyle,
             iconSize = iconSize,
-            outputPx = 192,
-            forceDarkPlateForAdaptive = true
+            outputPx = 192
         ) ?: return false
 
-        val icon = Icon.createWithAdaptiveBitmap(adaptiveBmp)
+        val icon = Icon.createWithBitmap(bmp)
         val shortcutId = "wh_${packageName}_${System.currentTimeMillis()}"
         val shortLabel = label.ifBlank { packageName }
 

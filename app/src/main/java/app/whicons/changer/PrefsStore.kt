@@ -73,7 +73,7 @@ object PrefsStore {
     }
 
     fun getDefaultBg(context: Context): BgStyle =
-        BgStyle.fromId(prefs(context).getInt(KEY_DEF_BG, BgStyle.SQUIRCLE.id))
+        BgStyle.fromId(prefs(context).getInt(KEY_DEF_BG, BgStyle.NONE.id))
 
     fun getDefaultSize(context: Context): IconSize =
         IconSize.fromId(prefs(context).getInt(KEY_DEF_SIZE, IconSize.NORMAL.id))

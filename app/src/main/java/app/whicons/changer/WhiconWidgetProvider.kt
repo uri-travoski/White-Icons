@@ -86,8 +86,7 @@ class WhiconWidgetProvider : AppWidgetProvider() {
                 iconName = cfg.iconName,
                 bgStyle = cfg.bgStyle,
                 iconSize = cfg.iconSize,
-                outputPx = 144,
-                forceDarkPlateForAdaptive = false
+                outputPx = 192
             )
             if (bmp != null) {
                 views.setImageViewBitmap(R.id.widget_icon, bmp)

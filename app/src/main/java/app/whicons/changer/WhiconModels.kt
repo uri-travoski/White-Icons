@@ -1,7 +1,7 @@
 package app.whicons.changer
 
 enum class BgStyle(val id: Int, val label: String) {
-    NONE(0, "None"),
+    NONE(0, "Transparent"),
     CIRCLE(1, "Circle"),
     SQUIRCLE(2, "Squircle"),
     FROSTED(3, "Frosted");

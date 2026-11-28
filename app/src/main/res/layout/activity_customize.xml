@@ -233,8 +233,8 @@
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="None"
-                    android:textSize="12sp" />
+                    android:text="Transparent"
+                    android:textSize="11sp" />
 
                 <TextView
                     android:id="@+id/bg_circle"
@@ -316,7 +316,7 @@
             android:layout_height="46dp"
             android:layout_marginBottom="8dp"
             android:background="@drawable/bg_btn_primary"
-            android:text="Add 1×1 Widget (No Badge)"
+            android:text="Add to Home Screen (No Badge)"
             android:textAllCaps="false"
             android:textColor="#0B0C10"
             android:textSize="14sp"
@@ -328,17 +328,17 @@
             android:layout_height="44dp"
             android:layout_marginBottom="8dp"
             android:background="@drawable/bg_btn_secondary"
-            android:text="Add Pinned Shortcut"
+            android:text="Add Shortcut (Has OS Corner Badge)"
             android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp" />
+            android:textColor="#949BB0"
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/tv_method_note"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="1×1 Widget = transparent icon, zero corner badge • Shortcut = works inside launcher folders (uses dark adaptive plate)"
+            android:text="Primary button adds a clean 1×1 widget with no corner badge. Android forces a corner app badge on all Shortcuts."
             android:textColor="#7D8499"
             android:textSize="11sp" />
     </LinearLayout>

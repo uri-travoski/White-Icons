@@ -1,4 +1,4 @@
-# Whicons Changer (Android)
+# White Icons
 
 Minimal-resource Android app for changing individual app icons using icons extracted from `Whicons v26.0.1.apk`.
 
