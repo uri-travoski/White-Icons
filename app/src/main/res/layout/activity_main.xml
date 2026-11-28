@@ -14,7 +14,7 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingTop="12dp"
-        android:paddingBottom="10dp">
+        android:paddingBottom="8dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -40,15 +40,36 @@
                 android:textSize="12sp" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/tv_version_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_chip"
+            android:paddingLeft="10dp"
+            android:paddingTop="4dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="4dp"
+            android:text="v1.1"
+            android:textColor="#9CA3B8"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/row_header_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="10dp">
+
         <Button
             android:id="@+id/btn_browse_icons"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="34dp"
             android:layout_marginEnd="6dp"
+            android:layout_weight="1"
             android:background="@drawable/bg_btn_secondary"
             android:minWidth="0dp"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
             android:text="Icons"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
@@ -56,13 +77,25 @@
 
         <Button
             android:id="@+id/btn_widgets"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
             android:background="@drawable/bg_btn_secondary"
             android:minWidth="0dp"
-            android:paddingLeft="12dp"
-            android:paddingRight="12dp"
             android:text="Widgets"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btn_update"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_btn_secondary"
+            android:minWidth="0dp"
+            android:text="Update"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textSize="12sp" />

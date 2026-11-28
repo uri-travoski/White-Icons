@@ -45,6 +45,7 @@ class MainActivity : Activity() {
     private lateinit var progress: ProgressBar
     private lateinit var emptyView: TextView
     private lateinit var btnWidgets: Button
+    private lateinit var btnUpdate: Button
     private lateinit var tabAll: TextView
     private lateinit var tabMatched: TextView
     private lateinit var tabUnmatched: TextView
@@ -62,26 +63,29 @@ class MainActivity : Activity() {
 
         val titleView = findViewById<TextView>(R.id.tv_title)
         val subtitleView = findViewById<TextView>(R.id.tv_subtitle)
+        val versionBadge = findViewById<TextView>(R.id.tv_version_badge)
+        val actionRow = findViewById<View>(R.id.row_header_actions)
         val btnIcons = findViewById<Button>(R.id.btn_browse_icons)
         btnWidgets = findViewById(R.id.btn_widgets)
+        btnUpdate = findViewById(R.id.btn_update)
         progress = findViewById(R.id.progress_apps)
         emptyView = findViewById(R.id.tv_empty)
         tabAll = findViewById(R.id.tab_all)
         tabMatched = findViewById(R.id.tab_matched)
         tabUnmatched = findViewById(R.id.tab_unmatched)
 
+        versionBadge.text = "v${AppUpdater.getCurrentVersionName(this)}"
+
         when {
             configWidgetId != AppWidgetManager.INVALID_APPWIDGET_ID -> {
                 titleView.text = "Select App for Widget"
                 subtitleView.text = "Pick an app to customize with a Whicons icon"
-                btnIcons.visibility = View.GONE
-                btnWidgets.visibility = View.GONE
+                actionRow.visibility = View.GONE
             }
             shortcutResultMode -> {
                 titleView.text = "Select App for Shortcut"
                 subtitleView.text = "Pick an app to create a Whicons shortcut"
-                btnIcons.visibility = View.GONE
-                btnWidgets.visibility = View.GONE
+                actionRow.visibility = View.GONE
             }
         }
 
@@ -93,6 +97,12 @@ class MainActivity : Activity() {
         }
         btnWidgets.setOnClickListener {
             startActivity(Intent(this, WidgetsActivity::class.java))
+        }
+        btnUpdate.setOnClickListener {
+            AppUpdater.checkForUpdate(this) { checking ->
+                btnUpdate.isEnabled = !checking
+                btnUpdate.text = if (checking) "Checking..." else "Update"
+            }
         }
 
         val listView = findViewById<ListView>(R.id.list_apps)
@@ -135,6 +145,13 @@ class MainActivity : Activity() {
         tabUnmatched.setOnClickListener { setFilterMode(FilterMode.UNMATCHED) }
         updateTabStyles()
         loadInstalledApps()
+        AppUpdater.handleInstallIntent(this, intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        AppUpdater.handleInstallIntent(this, intent)
     }
 
     override fun onResume() {
