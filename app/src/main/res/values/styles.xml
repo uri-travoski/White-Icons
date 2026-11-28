@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="WhiconsThemeBase" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg_root</item>
+        <item name="android:colorBackground">@color/bg_root</item>
+        <item name="android:colorPrimary">#2B5CE6</item>
+        <item name="android:colorAccent">#4F8CFF</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#8E95A8</item>
+    </style>
+
+    <style name="WhiconsTheme" parent="WhiconsThemeBase" />
+</resources>
